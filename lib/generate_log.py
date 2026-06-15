@@ -1,19 +1,39 @@
 from datetime import datetime
-import os
 
-def generate_log(data):
-    # TODO: Implement log generation logic
 
-    # STEP 1: Validate input
-    # Hint: Check if data is a list
+def generate_log(log_data):
+    """
+    Creates a log file named with today's date and writes
+    each log entry on a new line.
 
-    # STEP 2: Generate a filename with today's date (e.g., "log_20250408.txt")
-    # Hint: Use datetime.now().strftime("%Y%m%d")
+    Args:
+        log_data (list): List of log entries
 
-    # STEP 3: Write the log entries to a file using File I/O
-    # Use a with open() block and write each line from the data list
-    # Example: file.write(f"{entry}\n")
+    Returns:
+        str: Generated filename
 
-    # STEP 4: Print a confirmation message with the filename
+    Raises:
+        ValueError: If log_data is not a list
+    """
 
-    pass
+    if not isinstance(log_data, list):
+        raise ValueError("log_data must be a list")
+
+    filename = f"log_{datetime.now().strftime('%Y%m%d')}.txt"
+
+    with open(filename, "w") as file:
+        for entry in log_data:
+            file.write(f"{entry}\n")
+
+    return filename
+
+
+if __name__ == "__main__":
+    sample_logs = [
+        "User logged in",
+        "User updated profile",
+        "Report exported"
+    ]
+
+    filename = generate_log(sample_logs)
+    print(f"Log written to {filename}")
